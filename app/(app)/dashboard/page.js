@@ -8,7 +8,8 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { getCategories, getDashboard, getTransactions } from "@/lib/api";
-import { formatEuro, getPeriodRange } from "@/lib/format";
+import { SummaryCards } from "@/components/dashboard/summary-cards";
+import { getPeriodRange } from "@/lib/format";
 
 const PERIODS = [
   { value: "1m", label: "Mese" },
@@ -89,11 +90,10 @@ export default function DashboardPage() {
       {data === null ? (
         <Skeleton className="h-32 w-full" />
       ) : (
-        <p>
-          Saldo {formatEuro(data.dashboard.balance_now)} · Entrate{" "}
-          {formatEuro(data.transactions.totals.inflows)} · Uscite{" "}
-          {formatEuro(data.transactions.totals.outflows)}
-        </p>
+        <SummaryCards
+          balanceNow={data.dashboard.balance_now}
+          totals={data.transactions.totals}
+        />
       )}
     </div>
   );
