@@ -4,6 +4,12 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { UserProvider } from "@/components/auth/user-context";
+import { AppSidebar } from "@/components/layout/app-sidebar";
+import {
+  SidebarInset,
+  SidebarProvider,
+  SidebarTrigger,
+} from "@/components/ui/sidebar";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getMe, logout } from "@/lib/api";
 
@@ -61,7 +67,16 @@ export default function AppLayout({ children }) {
       logout={handleLogout}
       handleApiError={handleApiError}
     >
-      {children}
+      <SidebarProvider>
+        <AppSidebar />
+        <SidebarInset>
+          <header className="flex h-14 items-center gap-2 border-b px-4 md:hidden">
+            <SidebarTrigger />
+            <span className="font-semibold">Gestione Finanze</span>
+          </header>
+          {children}
+        </SidebarInset>
+      </SidebarProvider>
     </UserProvider>
   );
 }
