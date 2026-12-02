@@ -7,11 +7,12 @@ import { useUser } from "@/components/auth/user-context";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { getCategories, getDashboard, getTransactions } from "@/lib/api";
-import { SummaryCards } from "@/components/dashboard/summary-cards";
-import { getPeriodRange } from "@/lib/format";
+import { EmptyState } from "@/components/dashboard/empty-state";
 import { MonthlyChart } from "@/components/dashboard/monthly-chart";
 import { RecentTransactions } from "@/components/dashboard/recent-transactions";
+import { SummaryCards } from "@/components/dashboard/summary-cards";
+import { getCategories, getDashboard, getTransactions } from "@/lib/api";
+import { getPeriodRange } from "@/lib/format";
 
 const PERIODS = [
   { value: "1m", label: "Mese" },
@@ -53,6 +54,59 @@ export default function DashboardPage() {
     };
   }, [period]);
 
+  function renderContent() {
+    if (data === null) {
+      return <Skeleton className="h-32 w-full" />;
+    }
+
+    if (!data.dashboard.has_data) {
+      return (
+        <EmptyState
+          title="Inserisci il tuo primo movimento"
+          description="Quando avrai registrato qualche entrata o uscita, qui vedrai il saldo e il grafico mese per mese."
+          action={
+            <Button asChild>
+              <Link href="/movimenti">
+                <Plus />
+                Nuovo movimento
+              </Link>
+            </Button>
+          }
+        />
+      );
+    }
+
+    const summary = (
+      <SummaryCards
+        balanceNow={data.dashboard.balance_now}
+        totals={data.transactions.totals}
+      />
+    );
+
+    if (data.dashboard.monthly.length === 0) {
+      return (
+        <>
+          {summary}
+          <EmptyState
+            title="Nessun movimento nel periodo"
+            description="Scegli un periodo più lungo per vedere i tuoi movimenti."
+          />
+        </>
+      );
+    }
+
+    return (
+      <>
+        {summary}
+        <MonthlyChart monthly={data.dashboard.monthly} />
+        <RecentTransactions
+          transactions={data.transactions.items}
+          categories={data.categories}
+        />
+      </>
+    );
+  }
+
   return (
     <div className="flex flex-1 flex-col gap-6 p-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -89,21 +143,7 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {data === null ? (
-        <Skeleton className="h-32 w-full" />
-      ) : (
-        <>
-          <SummaryCards
-            balanceNow={data.dashboard.balance_now}
-            totals={data.transactions.totals}
-          />
-          <MonthlyChart monthly={data.dashboard.monthly} />
-          <RecentTransactions
-            transactions={data.transactions.items}
-            categories={data.categories}
-          />
-        </>
-      )}
+      {renderContent()}
     </div>
   );
 }
