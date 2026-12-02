@@ -5,14 +5,32 @@ import { useUser } from "@/components/auth/user-context";
 import { Skeleton } from "@/components/ui/skeleton";
 import { TransactionTotals } from "@/components/transactions/transaction-totals";
 import { TransactionsTable } from "@/components/transactions/transactions-table";
+import { TransactionsFilters } from "@/components/transactions/transactions-filters";
 import { getCategories, getTransactions } from "@/lib/api";
+import { getShortcutRange } from "@/lib/format";
 
 const PAGE_SIZE = 20;
+
+const EMPTY_FILTERS = { date_from: "", date_to: "", type: "", category_id: [] };
 
 export default function TransactionsPage() {
   const { handleApiError } = useUser();
   const [categories, setCategories] = useState([]);
   const [data, setData] = useState(null);
+  const [filters, setFilters] = useState(EMPTY_FILTERS);
+  const [filterError, setFilterError] = useState(null);
+
+  function handleFilterChange(changes) {
+    setFilters({ ...filters, ...changes });
+  }
+
+  function handleShortcut(name) {
+    setFilters({ ...filters, ...getShortcutRange(name) });
+  }
+
+  function handleReset() {
+    setFilters(EMPTY_FILTERS);
+  }
 
   useEffect(() => {
     let ignore = false;
@@ -42,13 +60,21 @@ export default function TransactionsPage() {
 
     async function loadTransactions() {
       try {
-        const result = await getTransactions({ limit: PAGE_SIZE });
+        const result = await getTransactions({
+          ...filters,
+          limit: PAGE_SIZE,
+        });
         if (!ignore) {
           setData(result);
+          setFilterError(null);
         }
       } catch (err) {
         if (!ignore) {
-          handleApiError(err);
+          if (err.field) {
+            setFilterError(err);
+          } else {
+            handleApiError(err);
+          }
         }
       }
     }
@@ -58,7 +84,7 @@ export default function TransactionsPage() {
     return () => {
       ignore = true;
     };
-  }, []);
+  }, [filters]);
 
   return (
     <div className="flex flex-1 flex-col gap-6 p-6">
@@ -68,7 +94,14 @@ export default function TransactionsPage() {
           Tutte le entrate e le uscite del tuo conto.
         </p>
       </div>
-
+      <TransactionsFilters
+        filters={filters}
+        categories={categories}
+        error={filterError}
+        onChange={handleFilterChange}
+        onShortcut={handleShortcut}
+        onReset={handleReset}
+      />
       {data === null ? (
         <Skeleton className="h-64 w-full" />
       ) : (
