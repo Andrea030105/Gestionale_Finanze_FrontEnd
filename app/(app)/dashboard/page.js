@@ -10,6 +10,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { getCategories, getDashboard, getTransactions } from "@/lib/api";
 import { SummaryCards } from "@/components/dashboard/summary-cards";
 import { getPeriodRange } from "@/lib/format";
+import { MonthlyChart } from "@/components/dashboard/monthly-chart";
 
 const PERIODS = [
   { value: "1m", label: "Mese" },
@@ -90,10 +91,13 @@ export default function DashboardPage() {
       {data === null ? (
         <Skeleton className="h-32 w-full" />
       ) : (
-        <SummaryCards
-          balanceNow={data.dashboard.balance_now}
-          totals={data.transactions.totals}
-        />
+        <>
+          <SummaryCards
+            balanceNow={data.dashboard.balance_now}
+            totals={data.transactions.totals}
+          />
+          <MonthlyChart monthly={data.dashboard.monthly} />
+        </>
       )}
     </div>
   );
