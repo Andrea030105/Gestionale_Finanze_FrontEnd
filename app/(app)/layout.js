@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { UserProvider } from "@/components/auth/user-context";
 import { Skeleton } from "@/components/ui/skeleton";
-import { getMe } from "@/lib/api";
+import { getMe, logout } from "@/lib/api";
 
 export default function AppLayout({ children }) {
   const router = useRouter();
@@ -27,6 +27,16 @@ export default function AppLayout({ children }) {
     loadUser();
   }, [router]);
 
+  async function handleLogout() {
+    try {
+      await logout();
+      setUser(null);
+      router.replace("/accedi");
+    } catch (err) {
+      toast.error(err.message);
+    }
+  }
+
   if (user === null) {
     return (
       <main className="flex flex-1 flex-col gap-4 p-6">
@@ -37,5 +47,9 @@ export default function AppLayout({ children }) {
     );
   }
 
-  return <UserProvider user={user}>{children}</UserProvider>;
+  return (
+    <UserProvider user={user} logout={handleLogout}>
+      {children}
+    </UserProvider>
+  );
 }
