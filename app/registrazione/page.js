@@ -65,6 +65,7 @@ export default function RegisterPage() {
           </CardHeader>
           <CardContent>
             <form
+              method="POST"
               noValidate
               onSubmit={handleSubmit}
               className="flex flex-col gap-4"
