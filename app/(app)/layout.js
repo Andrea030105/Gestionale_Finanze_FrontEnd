@@ -1,0 +1,41 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
+import { UserProvider } from "@/components/auth/user-context";
+import { Skeleton } from "@/components/ui/skeleton";
+import { getMe } from "@/lib/api";
+
+export default function AppLayout({ children }) {
+  const router = useRouter();
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    async function loadUser() {
+      try {
+        setUser(await getMe());
+      } catch (err) {
+        if (err.status === 401) {
+          router.replace("/accedi");
+        } else {
+          toast.error(err.message);
+        }
+      }
+    }
+
+    loadUser();
+  }, [router]);
+
+  if (user === null) {
+    return (
+      <main className="flex flex-1 flex-col gap-4 p-6">
+        <Skeleton className="h-8 w-48" />
+        <Skeleton className="h-32 w-full" />
+        <Skeleton className="h-64 w-full" />
+      </main>
+    );
+  }
+
+  return <UserProvider user={user}>{children}</UserProvider>;
+}
