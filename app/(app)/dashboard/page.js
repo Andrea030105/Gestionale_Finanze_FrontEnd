@@ -11,6 +11,7 @@ import { getCategories, getDashboard, getTransactions } from "@/lib/api";
 import { SummaryCards } from "@/components/dashboard/summary-cards";
 import { getPeriodRange } from "@/lib/format";
 import { MonthlyChart } from "@/components/dashboard/monthly-chart";
+import { RecentTransactions } from "@/components/dashboard/recent-transactions";
 
 const PERIODS = [
   { value: "1m", label: "Mese" },
@@ -97,6 +98,10 @@ export default function DashboardPage() {
             totals={data.transactions.totals}
           />
           <MonthlyChart monthly={data.dashboard.monthly} />
+          <RecentTransactions
+            transactions={data.transactions.items}
+            categories={data.categories}
+          />
         </>
       )}
     </div>
