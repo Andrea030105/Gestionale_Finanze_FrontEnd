@@ -37,6 +37,14 @@ export default function AppLayout({ children }) {
     }
   }
 
+  function handleApiError(err) {
+    if (err.status === 401) {
+      setUser(null);
+      router.replace("/accedi");
+    }
+    toast.error(err.message);
+  }
+
   if (user === null) {
     return (
       <main className="flex flex-1 flex-col gap-4 p-6">
@@ -48,7 +56,11 @@ export default function AppLayout({ children }) {
   }
 
   return (
-    <UserProvider user={user} logout={handleLogout}>
+    <UserProvider
+      user={user}
+      logout={handleLogout}
+      handleApiError={handleApiError}
+    >
       {children}
     </UserProvider>
   );
