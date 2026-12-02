@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useLayoutEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FieldError } from "@/components/forms/field-error";
@@ -19,18 +19,28 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { register } from "@/lib/api";
 
+const EMPTY_FORM = {
+  name: "",
+  surname: "",
+  email: "",
+  password: "",
+  date_of_birth: "",
+  privacy_accepted: false,
+};
+
 export default function RegisterPage() {
   const router = useRouter();
-  const [form, setForm] = useState({
-    name: "",
-    surname: "",
-    email: "",
-    password: "",
-    date_of_birth: "",
-    privacy_accepted: false,
-  });
+  const [form, setForm] = useState(EMPTY_FORM);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
+
+  useLayoutEffect(() => {
+    return () => {
+      setForm(EMPTY_FORM);
+      setError(null);
+      setLoading(false);
+    };
+  }, []);
 
   function update(event) {
     setForm({ ...form, [event.target.name]: event.target.value });

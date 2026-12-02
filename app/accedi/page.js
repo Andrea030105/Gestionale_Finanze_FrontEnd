@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FieldError } from "@/components/forms/field-error";
@@ -18,11 +18,21 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { login } from "@/lib/api";
 
+const EMPTY_FORM = { email: "", password: "" };
+
 export default function LoginPage() {
   const router = useRouter();
-  const [form, setForm] = useState({ email: "", password: "" });
+  const [form, setForm] = useState(EMPTY_FORM);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
+
+  useLayoutEffect(() => {
+    return () => {
+      setForm(EMPTY_FORM);
+      setError(null);
+      setLoading(false);
+    };
+  }, []);
 
   function update(event) {
     setForm({ ...form, [event.target.name]: event.target.value });
