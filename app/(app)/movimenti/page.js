@@ -8,6 +8,7 @@ import { TransactionsTable } from "@/components/transactions/transactions-table"
 import { TransactionsFilters } from "@/components/transactions/transactions-filters";
 import { getCategories, getTransactions } from "@/lib/api";
 import { getShortcutRange } from "@/lib/format";
+import { Button } from "@/components/ui/button";
 
 const PAGE_SIZE = 20;
 
@@ -19,17 +20,21 @@ export default function TransactionsPage() {
   const [data, setData] = useState(null);
   const [filters, setFilters] = useState(EMPTY_FILTERS);
   const [filterError, setFilterError] = useState(null);
+  const [page, setPage] = useState(1);
 
   function handleFilterChange(changes) {
     setFilters({ ...filters, ...changes });
+    setPage(1);
   }
 
   function handleShortcut(name) {
     setFilters({ ...filters, ...getShortcutRange(name) });
+    setPage(1);
   }
 
   function handleReset() {
     setFilters(EMPTY_FILTERS);
+    setPage(1);
   }
 
   useEffect(() => {
@@ -63,6 +68,7 @@ export default function TransactionsPage() {
         const result = await getTransactions({
           ...filters,
           limit: PAGE_SIZE,
+          offset: (page - 1) * PAGE_SIZE,
         });
         if (!ignore) {
           setData(result);
@@ -84,7 +90,10 @@ export default function TransactionsPage() {
     return () => {
       ignore = true;
     };
-  }, [filters]);
+  }, [filters, page]);
+
+  const totalPages =
+    data === null ? 1 : Math.max(1, Math.ceil(data.count / PAGE_SIZE));
 
   return (
     <div className="flex flex-1 flex-col gap-6 p-6">
@@ -112,9 +121,31 @@ export default function TransactionsPage() {
               transactions={data.items}
               categories={categories}
             />
-            <p className="border-t px-4 py-3 text-sm text-muted-foreground">
-              {data.count} movimenti
-            </p>
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t px-4 py-3 text-sm text-muted-foreground">
+              <span>
+                {data.count} movimenti · pagina {page} di {totalPages}
+              </span>
+              <div className="flex gap-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  disabled={page === 1}
+                  onClick={() => setPage(page - 1)}
+                >
+                  Precedente
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  disabled={page >= totalPages}
+                  onClick={() => setPage(page + 1)}
+                >
+                  Successiva
+                </Button>
+              </div>
+            </div>
           </div>
         </>
       )}
