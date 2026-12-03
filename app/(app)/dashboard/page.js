@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { Plus } from "lucide-react";
 import { useUser } from "@/components/auth/user-context";
 import { Button } from "@/components/ui/button";
@@ -11,6 +10,7 @@ import { EmptyState } from "@/components/dashboard/empty-state";
 import { MonthlyChart } from "@/components/dashboard/monthly-chart";
 import { RecentTransactions } from "@/components/dashboard/recent-transactions";
 import { SummaryCards } from "@/components/dashboard/summary-cards";
+import { TransactionForm } from "@/components/transactions/transaction-form";
 import { getCategories, getDashboard, getTransactions } from "@/lib/api";
 import { getPeriodRange } from "@/lib/format";
 
@@ -25,6 +25,19 @@ export default function DashboardPage() {
   const { user, handleApiError } = useUser();
   const [period, setPeriod] = useState("6m");
   const [data, setData] = useState(null);
+  const [formOpen, setFormOpen] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
+
+  useLayoutEffect(() => {
+    return () => {
+      setFormOpen(false);
+    };
+  }, []);
+
+  function handleSaved() {
+    setFormOpen(false);
+    setReloadKey(reloadKey + 1);
+  }
 
   useEffect(() => {
     let ignore = false;
@@ -52,7 +65,14 @@ export default function DashboardPage() {
     return () => {
       ignore = true;
     };
-  }, [period]);
+  }, [period, reloadKey]);
+
+  const newTransactionButton = (
+    <Button type="button" onClick={() => setFormOpen(true)}>
+      <Plus />
+      Nuovo movimento
+    </Button>
+  );
 
   function renderContent() {
     if (data === null) {
@@ -64,14 +84,7 @@ export default function DashboardPage() {
         <EmptyState
           title="Inserisci il tuo primo movimento"
           description="Quando avrai registrato qualche entrata o uscita, qui vedrai il saldo e il grafico mese per mese."
-          action={
-            <Button asChild>
-              <Link href="/movimenti">
-                <Plus />
-                Nuovo movimento
-              </Link>
-            </Button>
-          }
+          action={newTransactionButton}
         />
       );
     }
@@ -134,16 +147,19 @@ export default function DashboardPage() {
               </ToggleGroupItem>
             ))}
           </ToggleGroup>
-          <Button asChild>
-            <Link href="/movimenti">
-              <Plus />
-              Nuovo movimento
-            </Link>
-          </Button>
+          {newTransactionButton}
         </div>
       </div>
 
       {renderContent()}
+
+      <TransactionForm
+        open={formOpen}
+        onOpenChange={setFormOpen}
+        transaction={null}
+        categories={data?.categories ?? []}
+        onSaved={handleSaved}
+      />
     </div>
   );
 }
