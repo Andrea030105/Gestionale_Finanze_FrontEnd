@@ -83,7 +83,16 @@ export default function DashboardPage() {
 
   function renderContent() {
     if (data === null) {
-      return <Skeleton className="h-32 w-full" />;
+      return (
+        <>
+          <div className="grid gap-4 lg:grid-cols-3">
+            <Skeleton className="h-36" />
+            <Skeleton className="h-36" />
+            <Skeleton className="h-36" />
+          </div>
+          <Skeleton className="h-80 w-full" />
+        </>
+      );
     }
 
     if (!data.dashboard.has_data) {

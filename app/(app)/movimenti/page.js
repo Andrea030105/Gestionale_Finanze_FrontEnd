@@ -179,7 +179,14 @@ export default function TransactionsPage() {
         onReset={handleReset}
       />
       {data === null ? (
-        <Skeleton className="h-64 w-full" />
+        <>
+          <div className="grid gap-4 lg:grid-cols-3">
+            <Skeleton className="h-24" />
+            <Skeleton className="h-24" />
+            <Skeleton className="h-24" />
+          </div>
+          <Skeleton className="h-96 w-full" />
+        </>
       ) : (
         <>
           <TransactionTotals totals={data.totals} />
