@@ -2,14 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  ArrowLeftRight,
-  LayoutDashboard,
-  LogOut,
-  Tag,
-  User,
-  Wallet,
-} from "lucide-react";
+import { ArrowLeftRight, LayoutDashboard, LogOut, Wallet } from "lucide-react";
 import { useUser } from "@/components/auth/user-context";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { Button } from "@/components/ui/button";
@@ -28,8 +21,6 @@ import {
 const NAV_ITEMS = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/movimenti", label: "Movimenti", icon: ArrowLeftRight },
-  { href: "/categorie", label: "Categorie", icon: Tag },
-  { href: "/profilo", label: "Conto e profilo", icon: User },
 ];
 
 export function AppSidebar() {
