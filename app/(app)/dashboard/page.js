@@ -11,8 +11,13 @@ import { MonthlyChart } from "@/components/dashboard/monthly-chart";
 import { RecentTransactions } from "@/components/dashboard/recent-transactions";
 import { SummaryCards } from "@/components/dashboard/summary-cards";
 import { TransactionForm } from "@/components/transactions/transaction-form";
-import { getCategories, getDashboard, getTransactions } from "@/lib/api";
-import { getPeriodRange } from "@/lib/format";
+import {
+  getAccount,
+  getCategories,
+  getDashboard,
+  getTransactions,
+} from "@/lib/api";
+import { formatPeriod, getPeriodRange } from "@/lib/format";
 
 const PERIODS = [
   { value: "1m", label: "Mese" },
@@ -45,13 +50,15 @@ export default function DashboardPage() {
     async function loadDashboard() {
       const range = getPeriodRange(period);
       try {
-        const [dashboard, transactions, categories] = await Promise.all([
-          getDashboard(range),
-          getTransactions({ ...range, limit: 5 }),
-          getCategories({ includeArchived: true }),
-        ]);
+        const [dashboard, transactions, categories, account] =
+          await Promise.all([
+            getDashboard(range),
+            getTransactions({ ...range, limit: 5 }),
+            getCategories({ includeArchived: true }),
+            getAccount(),
+          ]);
         if (!ignore) {
-          setData({ dashboard, transactions, categories });
+          setData({ dashboard, transactions, categories, account, range });
         }
       } catch (err) {
         if (!ignore) {
@@ -92,7 +99,10 @@ export default function DashboardPage() {
     const summary = (
       <SummaryCards
         balanceNow={data.dashboard.balance_now}
+        openingBalance={data.account.opening_balance}
+        openingDate={data.account.opening_date}
         totals={data.transactions.totals}
+        periodLabel={formatPeriod(data.range.date_from, data.range.date_to)}
       />
     );
 

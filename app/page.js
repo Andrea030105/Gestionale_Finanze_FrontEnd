@@ -183,7 +183,13 @@ export default function Home() {
             <Badge variant="outline">Dati di esempio</Badge>
           </div>
           <div className="flex flex-col gap-4 rounded-xl border bg-muted/40 p-4 sm:p-6">
-            <SummaryCards balanceNow="5630.11" totals={EXAMPLE_TOTALS} />
+            <SummaryCards
+              balanceNow="5630.11"
+              openingBalance="1500.00"
+              openingDate="2026-07-01"
+              totals={EXAMPLE_TOTALS}
+              periodLabel="luglio – dicembre 2026"
+            />
             <MonthlyChart monthly={EXAMPLE_MONTHLY} />
           </div>
         </section>
