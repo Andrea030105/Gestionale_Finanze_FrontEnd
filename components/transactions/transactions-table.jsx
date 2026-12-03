@@ -1,5 +1,6 @@
 import { Pencil, Trash2 } from "lucide-react";
 import { CategoryDot } from "@/components/categories/category-dot";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Table,
@@ -56,10 +57,12 @@ export function TransactionsTable({
               <TableCell className="font-medium">{transaction.name}</TableCell>
               <TableCell>
                 {category && (
-                  <CategoryDot
-                    name={category.name}
-                    color={category.badge_color}
-                  />
+                  <Badge variant="outline" className="font-normal">
+                    <CategoryDot
+                      name={category.name}
+                      color={category.badge_color}
+                    />
+                  </Badge>
                 )}
               </TableCell>
               <TableCell
