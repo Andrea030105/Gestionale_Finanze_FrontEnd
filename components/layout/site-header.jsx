@@ -8,7 +8,7 @@ export function SiteHeader({ className }) {
   return (
     <header
       className={cn(
-        "flex flex-wrap items-center justify-between gap-3 border-b px-4 py-4 sm:px-8",
+        "flex flex-wrap items-center justify-between gap-3 border-b bg-background px-4 py-4 sm:px-8",
         className,
       )}
     >
