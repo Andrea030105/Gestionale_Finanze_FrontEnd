@@ -166,14 +166,7 @@ export default function RegisterPage() {
                     className="leading-normal font-normal"
                   >
                     <span>
-                      Ho letto e accetto l&apos;
-                      <Link
-                        href="/privacy"
-                        target="_blank"
-                        className="font-medium underline underline-offset-4"
-                      >
-                        informativa sulla privacy
-                      </Link>
+                      Ho letto e accetto l&apos;informativa sulla privacy
                     </span>
                   </Label>
                 </div>

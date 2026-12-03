@@ -72,7 +72,7 @@ export default function AppLayout({ children }) {
         <SidebarInset>
           <header className="flex h-14 items-center gap-2 border-b px-4 md:hidden">
             <SidebarTrigger />
-            <span className="font-semibold">Gestione Finanze</span>
+            <span className="font-semibold">Tuttoconto</span>
           </header>
           {children}
         </SidebarInset>

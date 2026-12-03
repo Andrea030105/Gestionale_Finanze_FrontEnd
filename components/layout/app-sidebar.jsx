@@ -34,7 +34,7 @@ export function AppSidebar() {
           <div className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
             <Wallet className="size-4" />
           </div>
-          <span className="font-semibold">Gestione Finanze</span>
+          <span className="font-semibold">Tuttoconto</span>
         </div>
       </SidebarHeader>
       <SidebarContent>

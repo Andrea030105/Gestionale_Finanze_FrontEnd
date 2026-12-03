@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Gestione Finanze",
+  title: "Tuttoconto",
   description: "Entrate, uscite e saldo in un posto solo",
 };
 
