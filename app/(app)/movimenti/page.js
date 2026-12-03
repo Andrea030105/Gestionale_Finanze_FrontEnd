@@ -8,6 +8,7 @@ import { TransactionTotals } from "@/components/transactions/transaction-totals"
 import { TransactionsTable } from "@/components/transactions/transactions-table";
 import { TransactionsFilters } from "@/components/transactions/transactions-filters";
 import { TransactionForm } from "@/components/transactions/transaction-form";
+import { DeleteTransactionDialog } from "@/components/transactions/delete-transaction-dialog";
 import { getCategories, getTransactions } from "@/lib/api";
 import { getShortcutRange } from "@/lib/format";
 import { Button } from "@/components/ui/button";
@@ -23,6 +24,7 @@ export default function TransactionsPage() {
   const [filters, setFilters] = useState(EMPTY_FILTERS);
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState(null);
+  const [deleting, setDeleting] = useState(null);
   const [reloadKey, setReloadKey] = useState(0);
   const [filterError, setFilterError] = useState(null);
   const [page, setPage] = useState(1);
@@ -30,6 +32,7 @@ export default function TransactionsPage() {
   useLayoutEffect(() => {
     return () => {
       setFormOpen(false);
+      setDeleting(null);
     };
   }, []);
 
@@ -61,6 +64,15 @@ export default function TransactionsPage() {
   function handleEdit(transaction) {
     setEditing(transaction);
     setFormOpen(true);
+  }
+
+  function handleDeleted() {
+    setDeleting(null);
+    if (data.items.length === 1 && page > 1) {
+      setPage(page - 1);
+    } else {
+      setReloadKey(reloadKey + 1);
+    }
   }
 
   useEffect(() => {
@@ -153,6 +165,7 @@ export default function TransactionsPage() {
               transactions={data.items}
               categories={categories}
               onEdit={handleEdit}
+              onDelete={setDeleting}
             />
             <div className="flex flex-wrap items-center justify-between gap-3 border-t px-4 py-3 text-sm text-muted-foreground">
               <span>
@@ -188,6 +201,11 @@ export default function TransactionsPage() {
         transaction={editing}
         categories={categories}
         onSaved={handleSaved}
+      />
+      <DeleteTransactionDialog
+        transaction={deleting}
+        onClose={() => setDeleting(null)}
+        onDeleted={handleDeleted}
       />
     </div>
   );

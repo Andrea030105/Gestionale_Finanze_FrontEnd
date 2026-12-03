@@ -1,4 +1,4 @@
-import { Pencil } from "lucide-react";
+import { Pencil, Trash2 } from "lucide-react";
 import { CategoryDot } from "@/components/categories/category-dot";
 import { Button } from "@/components/ui/button";
 import {
@@ -12,7 +12,12 @@ import {
 import { formatDate, formatEuro } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
-export function TransactionsTable({ transactions, categories, onEdit }) {
+export function TransactionsTable({
+  transactions,
+  categories,
+  onEdit,
+  onDelete,
+}) {
   const categoryById = new Map(
     categories.map((category) => [category.id, category]),
   );
@@ -25,7 +30,7 @@ export function TransactionsTable({ transactions, categories, onEdit }) {
           <TableHead>Nome</TableHead>
           <TableHead>Categoria</TableHead>
           <TableHead className="text-right">Importo</TableHead>
-          <TableHead className="w-12">
+          <TableHead className="w-24">
             <span className="sr-only">Azioni</span>
           </TableHead>
         </TableRow>
@@ -67,15 +72,27 @@ export function TransactionsTable({ transactions, categories, onEdit }) {
                 {formatEuro(transaction.amount, { signed: true })}
               </TableCell>
               <TableCell className="text-right">
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  aria-label={`Modifica ${transaction.name}`}
-                  onClick={() => onEdit(transaction)}
-                >
-                  <Pencil />
-                </Button>
+                <div className="flex justify-end gap-1">
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    aria-label={`Modifica ${transaction.name}`}
+                    onClick={() => onEdit(transaction)}
+                  >
+                    <Pencil />
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    aria-label={`Elimina ${transaction.name}`}
+                    onClick={() => onDelete(transaction)}
+                    className="text-destructive hover:text-destructive"
+                  >
+                    <Trash2 />
+                  </Button>
+                </div>
               </TableCell>
             </TableRow>
           );
