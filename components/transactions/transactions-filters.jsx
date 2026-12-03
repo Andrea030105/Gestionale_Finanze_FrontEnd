@@ -2,7 +2,13 @@ import { ChevronDown, Search } from "lucide-react";
 import { CategoryDot } from "@/components/categories/category-dot";
 import { FieldError } from "@/components/forms/field-error";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -56,8 +62,16 @@ export function TransactionsFilters({
 
   return (
     <Card>
-      <CardContent className="flex flex-col gap-4">
-        <div className="grid gap-2 sm:max-w-sm">
+      <CardHeader>
+        <CardTitle>Filtri</CardTitle>
+        <CardAction>
+          <Button type="button" variant="ghost" size="sm" onClick={onReset}>
+            Azzera filtri
+          </Button>
+        </CardAction>
+      </CardHeader>
+      <CardContent className="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-2 sm:col-span-2">
           <Label htmlFor="search">Cerca per nome</Label>
           <div className="relative">
             <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -75,112 +89,108 @@ export function TransactionsFilters({
             Scrivi almeno 2 lettere.
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-sm text-muted-foreground">Periodo veloce</span>
-          {SHORTCUTS.map(({ value, label }) => (
-            <Button
-              key={value}
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => onShortcut(value)}
-            >
-              {label}
-            </Button>
-          ))}
+
+        <div className="grid gap-2 sm:col-span-2">
+          <Label id="period-label">Periodo</Label>
+          <div
+            role="group"
+            aria-labelledby="period-label"
+            className="grid grid-cols-2 gap-2 sm:grid-cols-4"
+          >
+            {SHORTCUTS.map(({ value, label }) => (
+              <Button
+                key={value}
+                type="button"
+                variant="outline"
+                onClick={() => onShortcut(value)}
+              >
+                {label}
+              </Button>
+            ))}
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-start gap-4">
-          <div className="grid gap-2">
-            <Label htmlFor="date_from">Dal</Label>
-            <Input
-              id="date_from"
-              type="date"
-              value={filters.date_from}
-              onChange={(event) => onChange({ date_from: event.target.value })}
-              aria-invalid={error?.field === "date_from"}
-            />
-            <FieldError error={error} field="date_from" />
-          </div>
+        <div className="grid gap-2">
+          <Label htmlFor="date_from">Dal</Label>
+          <Input
+            id="date_from"
+            type="date"
+            value={filters.date_from}
+            onChange={(event) => onChange({ date_from: event.target.value })}
+            aria-invalid={error?.field === "date_from"}
+          />
+          <FieldError error={error} field="date_from" />
+        </div>
 
-          <div className="grid gap-2">
-            <Label htmlFor="date_to">Al</Label>
-            <Input
-              id="date_to"
-              type="date"
-              value={filters.date_to}
-              onChange={(event) => onChange({ date_to: event.target.value })}
-              aria-invalid={error?.field === "date_to"}
-            />
-            <FieldError error={error} field="date_to" />
-          </div>
+        <div className="grid gap-2">
+          <Label htmlFor="date_to">Al</Label>
+          <Input
+            id="date_to"
+            type="date"
+            value={filters.date_to}
+            onChange={(event) => onChange({ date_to: event.target.value })}
+            aria-invalid={error?.field === "date_to"}
+          />
+          <FieldError error={error} field="date_to" />
+        </div>
 
-          <div className="grid gap-2">
-            <span className="text-sm font-medium">Tipo</span>
-            <ToggleGroup
-              type="single"
-              variant="outline"
-              value={filters.type || "all"}
-              onValueChange={(value) => {
-                if (value) {
-                  onChange({ type: value === "all" ? "" : value });
-                }
-              }}
-              aria-label="Tipo"
-            >
-              {TYPES.map(({ value, label }) => (
-                <ToggleGroupItem key={value} value={value}>
-                  {label}
-                </ToggleGroupItem>
-              ))}
-            </ToggleGroup>
-          </div>
-
-          <div className="grid gap-2">
-            <span className="text-sm font-medium">Categorie</span>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="min-w-48 justify-between"
-                >
-                  {categoryLabel}
-                  <ChevronDown />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="start">
-                {categories.map((category) => (
-                  <DropdownMenuCheckboxItem
-                    key={category.id}
-                    checked={filters.category_id.includes(category.id)}
-                    onCheckedChange={(checked) =>
-                      toggleCategory(category.id, checked)
-                    }
-                    onSelect={(event) => event.preventDefault()}
-                  >
-                    <CategoryDot
-                      name={
-                        category.archived_at
-                          ? `${category.name} (archiviata)`
-                          : category.name
-                      }
-                      color={category.badge_color}
-                    />
-                  </DropdownMenuCheckboxItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
-
-          <Button
-            type="button"
-            variant="ghost"
-            className="self-end"
-            onClick={onReset}
+        <div className="grid gap-2">
+          <Label id="type-label">Tipo</Label>
+          <ToggleGroup
+            type="single"
+            variant="outline"
+            className="w-full"
+            value={filters.type || "all"}
+            onValueChange={(value) => {
+              if (value) {
+                onChange({ type: value === "all" ? "" : value });
+              }
+            }}
+            aria-labelledby="type-label"
           >
-            Azzera filtri
-          </Button>
+            {TYPES.map(({ value, label }) => (
+              <ToggleGroupItem key={value} value={value} className="flex-1">
+                {label}
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
+        </div>
+
+        <div className="grid gap-2">
+          <Label id="categories-label">Categorie</Label>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full justify-between"
+              >
+                {categoryLabel}
+                <ChevronDown />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start">
+              {categories.map((category) => (
+                <DropdownMenuCheckboxItem
+                  key={category.id}
+                  checked={filters.category_id.includes(category.id)}
+                  onCheckedChange={(checked) =>
+                    toggleCategory(category.id, checked)
+                  }
+                  onSelect={(event) => event.preventDefault()}
+                >
+                  <CategoryDot
+                    name={
+                      category.archived_at
+                        ? `${category.name} (archiviata)`
+                        : category.name
+                    }
+                    color={category.badge_color}
+                  />
+                </DropdownMenuCheckboxItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </CardContent>
     </Card>
