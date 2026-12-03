@@ -131,7 +131,7 @@ export default function Home() {
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Button size="lg" asChild>
-              <Link href="/registrazione">Crea un account</Link>
+              <Link href="/registrazione">Registrati</Link>
             </Button>
             <Button size="lg" variant="outline" asChild>
               <Link href="/accedi">Accedi</Link>
