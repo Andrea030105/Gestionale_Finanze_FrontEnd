@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { useUser } from "@/components/auth/user-context";
+import { Plus } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { TransactionTotals } from "@/components/transactions/transaction-totals";
 import { TransactionsTable } from "@/components/transactions/transactions-table";
 import { TransactionsFilters } from "@/components/transactions/transactions-filters";
+import { TransactionForm } from "@/components/transactions/transaction-form";
 import { getCategories, getTransactions } from "@/lib/api";
 import { getShortcutRange } from "@/lib/format";
 import { Button } from "@/components/ui/button";
@@ -19,8 +21,16 @@ export default function TransactionsPage() {
   const [categories, setCategories] = useState([]);
   const [data, setData] = useState(null);
   const [filters, setFilters] = useState(EMPTY_FILTERS);
+  const [formOpen, setFormOpen] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
   const [filterError, setFilterError] = useState(null);
   const [page, setPage] = useState(1);
+
+  useLayoutEffect(() => {
+    return () => {
+      setFormOpen(false);
+    };
+  }, []);
 
   function handleFilterChange(changes) {
     setFilters({ ...filters, ...changes });
@@ -35,6 +45,11 @@ export default function TransactionsPage() {
   function handleReset() {
     setFilters(EMPTY_FILTERS);
     setPage(1);
+  }
+
+  function handleSaved() {
+    setFormOpen(false);
+    setReloadKey(reloadKey + 1);
   }
 
   useEffect(() => {
@@ -90,18 +105,24 @@ export default function TransactionsPage() {
     return () => {
       ignore = true;
     };
-  }, [filters, page]);
+  }, [filters, page, reloadKey]);
 
   const totalPages =
     data === null ? 1 : Math.max(1, Math.ceil(data.count / PAGE_SIZE));
 
   return (
     <div className="flex flex-1 flex-col gap-6 p-6">
-      <div>
-        <h1 className="text-2xl font-semibold">Movimenti</h1>
-        <p className="text-muted-foreground">
-          Tutte le entrate e le uscite del tuo conto.
-        </p>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-semibold">Movimenti</h1>
+          <p className="text-muted-foreground">
+            Tutte le entrate e le uscite del tuo conto.
+          </p>
+        </div>
+        <Button type="button" onClick={() => setFormOpen(true)}>
+          <Plus />
+          Nuovo movimento
+        </Button>
       </div>
       <TransactionsFilters
         filters={filters}
@@ -149,6 +170,13 @@ export default function TransactionsPage() {
           </div>
         </>
       )}
+      <TransactionForm
+        open={formOpen}
+        onOpenChange={setFormOpen}
+        transaction={null}
+        categories={categories}
+        onSaved={handleSaved}
+      />
     </div>
   );
 }
