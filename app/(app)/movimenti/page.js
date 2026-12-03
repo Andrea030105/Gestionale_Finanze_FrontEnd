@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState, useRef } from "react";
 import { useUser } from "@/components/auth/user-context";
 import { Plus } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -15,7 +15,13 @@ import { Button } from "@/components/ui/button";
 
 const PAGE_SIZE = 20;
 
-const EMPTY_FILTERS = { date_from: "", date_to: "", type: "", category_id: [] };
+const EMPTY_FILTERS = {
+  date_from: "",
+  date_to: "",
+  type: "",
+  category_id: [],
+  name: "",
+};
 
 export default function TransactionsPage() {
   const { handleApiError } = useUser();
@@ -28,6 +34,8 @@ export default function TransactionsPage() {
   const [reloadKey, setReloadKey] = useState(0);
   const [filterError, setFilterError] = useState(null);
   const [page, setPage] = useState(1);
+  const [search, setSearch] = useState("");
+  const searchTimer = useRef(null);
 
   useLayoutEffect(() => {
     return () => {
@@ -49,6 +57,19 @@ export default function TransactionsPage() {
   function handleReset() {
     setFilters(EMPTY_FILTERS);
     setPage(1);
+    setSearch("");
+    clearTimeout(searchTimer.current);
+  }
+
+  function handleSearchChange(value) {
+    setSearch(value);
+    clearTimeout(searchTimer.current);
+    searchTimer.current = setTimeout(() => {
+      const text = value.trim();
+      const name = text.length < 2 ? "" : text;
+      setFilters((current) => ({ ...current, name }));
+      setPage(1);
+    }, 400);
   }
 
   function handleSaved() {
@@ -150,8 +171,10 @@ export default function TransactionsPage() {
       <TransactionsFilters
         filters={filters}
         categories={categories}
+        search={search}
         error={filterError}
         onChange={handleFilterChange}
+        onSearchChange={handleSearchChange}
         onShortcut={handleShortcut}
         onReset={handleReset}
       />
