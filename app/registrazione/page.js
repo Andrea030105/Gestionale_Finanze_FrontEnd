@@ -18,6 +18,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { register } from "@/lib/api";
+import { DatePicker } from "@/components/forms/date-picker";
 
 const EMPTY_FORM = {
   name: "",
@@ -137,7 +138,7 @@ export default function RegisterPage() {
               </div>
               <div className="flex flex-col gap-2">
                 <Label htmlFor="date_of_birth">Data di nascita</Label>
-                <Input
+                <DatePicker
                   id="date_of_birth"
                   name="date_of_birth"
                   type="date"
