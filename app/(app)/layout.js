@@ -69,7 +69,7 @@ export default function AppLayout({ children }) {
     >
       <SidebarProvider>
         <AppSidebar />
-        <SidebarInset>
+        <SidebarInset className="bg-zinc-300/30 dark:bg-background">
           <header className="flex h-14 items-center gap-2 border-b px-4 md:hidden">
             <SidebarTrigger />
             <span className="font-semibold">Tuttoconto</span>
