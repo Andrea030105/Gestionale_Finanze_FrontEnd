@@ -59,7 +59,7 @@ export function TransactionForm({
 }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="top-[8vh] max-h-[84vh] translate-y-0 overflow-y-auto sm:max-w-md">
         <DialogHeader>
           <DialogTitle>
             {transaction === null ? "Nuovo movimento" : "Modifica movimento"}
@@ -180,7 +180,7 @@ function TransactionFields({ transaction, categories, onSaved }) {
         <FieldError error={error} field="amount" />
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid items-start gap-4 sm:grid-cols-2">
         <div className="grid gap-2">
           <Label htmlFor="date">Data</Label>
           <Input
