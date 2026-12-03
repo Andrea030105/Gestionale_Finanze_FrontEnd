@@ -22,6 +22,7 @@ export default function TransactionsPage() {
   const [data, setData] = useState(null);
   const [filters, setFilters] = useState(EMPTY_FILTERS);
   const [formOpen, setFormOpen] = useState(false);
+  const [editing, setEditing] = useState(null);
   const [reloadKey, setReloadKey] = useState(0);
   const [filterError, setFilterError] = useState(null);
   const [page, setPage] = useState(1);
@@ -50,6 +51,16 @@ export default function TransactionsPage() {
   function handleSaved() {
     setFormOpen(false);
     setReloadKey(reloadKey + 1);
+  }
+
+  function handleNew() {
+    setEditing(null);
+    setFormOpen(true);
+  }
+
+  function handleEdit(transaction) {
+    setEditing(transaction);
+    setFormOpen(true);
   }
 
   useEffect(() => {
@@ -119,7 +130,7 @@ export default function TransactionsPage() {
             Tutte le entrate e le uscite del tuo conto.
           </p>
         </div>
-        <Button type="button" onClick={() => setFormOpen(true)}>
+        <Button type="button" onClick={handleNew}>
           <Plus />
           Nuovo movimento
         </Button>
@@ -141,6 +152,7 @@ export default function TransactionsPage() {
             <TransactionsTable
               transactions={data.items}
               categories={categories}
+              onEdit={handleEdit}
             />
             <div className="flex flex-wrap items-center justify-between gap-3 border-t px-4 py-3 text-sm text-muted-foreground">
               <span>
@@ -173,7 +185,7 @@ export default function TransactionsPage() {
       <TransactionForm
         open={formOpen}
         onOpenChange={setFormOpen}
-        transaction={null}
+        transaction={editing}
         categories={categories}
         onSaved={handleSaved}
       />

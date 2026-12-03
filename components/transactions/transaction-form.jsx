@@ -26,17 +26,27 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { createTransaction } from "@/lib/api";
-import { toApiAmount, toApiDate } from "@/lib/format";
+import { createTransaction, updateTransaction } from "@/lib/api";
+import { toApiAmount, toApiDate, toInputAmount } from "@/lib/format";
 
-function emptyForm() {
+function initialForm(transaction) {
+  if (transaction === null) {
+    return {
+      type: "outflows",
+      amount: "",
+      date: toApiDate(new Date()),
+      category_id: "",
+      name: "",
+      description: "",
+    };
+  }
   return {
-    type: "outflows",
-    date: toApiDate(new Date()),
-    amount: "",
-    name: "",
-    description: "",
-    category_id: "",
+    type: transaction.type,
+    amount: toInputAmount(transaction.amount),
+    date: transaction.date,
+    category_id: String(transaction.category_id),
+    name: transaction.name,
+    description: transaction.description ?? "",
   };
 }
 
@@ -51,9 +61,13 @@ export function TransactionForm({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Nuovo movimento</DialogTitle>
+          <DialogTitle>
+            {transaction === null ? "Nuovo movimento" : "Modifica movimento"}
+          </DialogTitle>
           <DialogDescription>
-            Registra un'entrata o un'uscita sul tuo conto.
+            {transaction === null
+              ? "Registra un'entrata o un'uscita sul tuo conto."
+              : "Correggi i dati del movimento e salva."}
           </DialogDescription>
         </DialogHeader>
         <TransactionFields
@@ -68,12 +82,13 @@ export function TransactionForm({
 
 function TransactionFields({ transaction, categories, onSaved }) {
   const { handleApiError } = useUser();
-  const [form, setForm] = useState(emptyForm);
+  const [form, setForm] = useState(() => initialForm(transaction));
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
 
   const activeCategories = categories.filter(
-    (category) => category.archived_at === null,
+    (category) =>
+      category.archived_at === null || category.id === transaction?.category_id,
   );
 
   function update(e) {
@@ -93,7 +108,11 @@ function TransactionFields({ transaction, categories, onSaved }) {
       description: form.description.trim() === "" ? null : form.description,
     };
     try {
-      await createTransaction(data);
+      if (transaction === null) {
+        await createTransaction(data);
+      } else {
+        await updateTransaction(transaction.id, data);
+      }
       toast.success("Movimento salvato");
       onSaved();
     } catch (err) {

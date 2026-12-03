@@ -1,4 +1,6 @@
+import { Pencil } from "lucide-react";
 import { CategoryDot } from "@/components/categories/category-dot";
+import { Button } from "@/components/ui/button";
 import {
   Table,
   TableBody,
@@ -10,7 +12,7 @@ import {
 import { formatDate, formatEuro } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
-export function TransactionsTable({ transactions, categories }) {
+export function TransactionsTable({ transactions, categories, onEdit }) {
   const categoryById = new Map(
     categories.map((category) => [category.id, category]),
   );
@@ -23,13 +25,16 @@ export function TransactionsTable({ transactions, categories }) {
           <TableHead>Nome</TableHead>
           <TableHead>Categoria</TableHead>
           <TableHead className="text-right">Importo</TableHead>
+          <TableHead className="w-12">
+            <span className="sr-only">Azioni</span>
+          </TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {transactions.length === 0 && (
           <TableRow>
             <TableCell
-              colSpan={4}
+              colSpan={5}
               className="py-8 text-center text-muted-foreground"
             >
               Nessun movimento con questi filtri.
@@ -60,6 +65,17 @@ export function TransactionsTable({ transactions, categories }) {
                 )}
               >
                 {formatEuro(transaction.amount, { signed: true })}
+              </TableCell>
+              <TableCell className="text-right">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  aria-label={`Modifica ${transaction.name}`}
+                  onClick={() => onEdit(transaction)}
+                >
+                  <Pencil />
+                </Button>
               </TableCell>
             </TableRow>
           );
