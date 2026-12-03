@@ -19,6 +19,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { register } from "@/lib/api";
 import { DatePicker } from "@/components/forms/date-picker";
+import { toApiDate } from "@/lib/format";
 
 const EMPTY_FORM = {
   name: "",
@@ -140,11 +141,12 @@ export default function RegisterPage() {
                 <Label htmlFor="date_of_birth">Data di nascita</Label>
                 <DatePicker
                   id="date_of_birth"
-                  name="date_of_birth"
-                  type="date"
                   value={form.date_of_birth}
-                  onChange={update}
-                  aria-invalid={error?.field === "date_of_birth"}
+                  onChange={(value) =>
+                    setForm({ ...form, date_of_birth: value })
+                  }
+                  invalid={error?.field === "date_of_birth"}
+                  dialog
                 />
                 <p className="text-xs text-muted-foreground">
                   Devi avere almeno 14 anni.
