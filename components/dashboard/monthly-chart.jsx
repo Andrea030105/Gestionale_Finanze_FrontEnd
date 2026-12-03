@@ -28,13 +28,16 @@ const MONTH_LABELS = [
 const chartConfig = {
   inflows: {
     label: "Entrate",
-    theme: { light: "var(--color-blue-600)", dark: "var(--color-blue-400)" },
+    theme: {
+      light: "var(--color-green-600)",
+      dark: "var(--color-green-500)",
+    },
   },
   outflows: {
     label: "Uscite",
     theme: {
-      light: "var(--color-orange-500)",
-      dark: "var(--color-orange-400)",
+      light: "var(--color-zinc-900)",
+      dark: "var(--color-zinc-100)",
     },
   },
 };
