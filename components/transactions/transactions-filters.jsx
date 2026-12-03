@@ -1,5 +1,6 @@
 import { ChevronDown, Search } from "lucide-react";
 import { CategoryDot } from "@/components/categories/category-dot";
+import { DatePicker } from "@/components/forms/date-picker";
 import { FieldError } from "@/components/forms/field-error";
 import { Button } from "@/components/ui/button";
 import {
@@ -112,24 +113,22 @@ export function TransactionsFilters({
 
         <div className="grid gap-2">
           <Label htmlFor="date_from">Dal</Label>
-          <Input
+          <DatePicker
             id="date_from"
-            type="date"
             value={filters.date_from}
-            onChange={(event) => onChange({ date_from: event.target.value })}
-            aria-invalid={error?.field === "date_from"}
+            onChange={(value) => onChange({ date_from: value })}
+            invalid={error?.field === "date_from"}
           />
           <FieldError error={error} field="date_from" />
         </div>
 
         <div className="grid gap-2">
           <Label htmlFor="date_to">Al</Label>
-          <Input
+          <DatePicker
             id="date_to"
-            type="date"
             value={filters.date_to}
-            onChange={(event) => onChange({ date_to: event.target.value })}
-            aria-invalid={error?.field === "date_to"}
+            onChange={(value) => onChange({ date_to: value })}
+            invalid={error?.field === "date_to"}
           />
           <FieldError error={error} field="date_to" />
         </div>

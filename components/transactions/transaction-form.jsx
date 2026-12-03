@@ -4,6 +4,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { useUser } from "@/components/auth/user-context";
 import { CategoryDot } from "@/components/categories/category-dot";
+import { DatePicker } from "@/components/forms/date-picker";
 import { FieldError } from "@/components/forms/field-error";
 import { Button } from "@/components/ui/button";
 import {
@@ -183,14 +184,13 @@ function TransactionFields({ transaction, categories, onSaved }) {
       <div className="grid items-start gap-4 sm:grid-cols-2">
         <div className="grid gap-2">
           <Label htmlFor="date">Data</Label>
-          <Input
+          <DatePicker
             id="date"
-            name="date"
-            type="date"
-            max={toApiDate(new Date())}
             value={form.date}
-            onChange={update}
-            aria-invalid={error?.field === "date"}
+            onChange={(value) => setForm({ ...form, date: value })}
+            max={toApiDate(new Date())}
+            required
+            invalid={error?.field === "date"}
           />
           <FieldError error={error} field="date" />
         </div>
