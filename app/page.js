@@ -6,6 +6,7 @@ import {
   LayoutDashboard,
   ListFilter,
   PiggyBank,
+  Puzzle,
   Repeat,
   Search,
   SunMoon,
@@ -23,6 +24,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  CardContent,
 } from "@/components/ui/card";
 
 const EXAMPLE_TOTALS = {
@@ -125,9 +127,7 @@ export default function Home() {
             Tutte le tue finanze in un posto solo
           </h1>
           <p className="max-w-2xl text-lg text-pretty text-muted-foreground">
-            Tuttoconto è per chiunque voglia gestire al meglio i propri soldi:
-            registri entrate e uscite, le ritrovi con i filtri e vedi in un
-            grafico come va ogni mese.
+            Tuttoconto è per chiunque voglia gestire al meglio i propri soldi
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Button size="lg" asChild>
@@ -139,29 +139,41 @@ export default function Home() {
           </div>
         </section>
 
-        <section
-          aria-labelledby="problem-title"
-          className="grid gap-4 md:grid-cols-3"
-        >
-          <h2
-            id="problem-title"
-            className="text-2xl font-semibold tracking-tight"
-          >
-            Il problema
-          </h2>
-          <div className="flex flex-col gap-3 text-muted-foreground md:col-span-2">
-            <p>
-              I movimenti stanno nell&apos;app della banca, gli obiettivi di
-              risparmio in un foglio di calcolo, le spese che tornano ogni mese
-              solo nella testa. Per capire come vanno i soldi bisogna aprire tre
-              posti diversi.
-            </p>
-            <p>
-              Tuttoconto vuole mettere tutto in un&apos;app sola: movimenti,
-              andamento, previsioni, obiettivi di risparmio, spese ricorrenti e
-              più conti. Si parte dalle basi: entrate, uscite e saldo.
-            </p>
-          </div>
+        <section aria-labelledby="problem-title">
+          <Card>
+            <CardContent className="grid gap-6 md:grid-cols-3 md:items-center">
+              <div className="flex flex-col gap-2 md:border-r md:pr-6">
+                <div className="flex items-center gap-3">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-muted">
+                    <Puzzle className="size-4.5" />
+                  </span>
+                  <h2
+                    id="problem-title"
+                    className="text-2xl font-semibold tracking-tight"
+                  >
+                    Il problema
+                  </h2>
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  Perché nasce Tuttoconto
+                </p>
+              </div>
+              <div className="flex flex-col gap-3 text-muted-foreground md:col-span-2">
+                <p>
+                  I movimenti stanno nell&apos;app della banca, gli obiettivi di
+                  risparmio in un foglio di calcolo, le spese che tornano ogni
+                  mese solo nella testa. Per capire come vanno i soldi bisogna
+                  aprire tre posti diversi.
+                </p>
+                <p>
+                  Tuttoconto vuole mettere tutto in un&apos;app sola: movimenti,
+                  andamento, previsioni, obiettivi di risparmio, spese
+                  ricorrenti e più conti. Si parte dalle basi: entrate, uscite e
+                  saldo.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
         </section>
 
         <section
