@@ -50,11 +50,25 @@ export function TransactionsTable({
         {transactions.map((transaction) => {
           const category = categoryById.get(transaction.category_id);
           return (
-            <TableRow key={transaction.id}>
+            <TableRow
+              key={transaction.id}
+              onClick={() => onEdit(transaction)}
+              className="cursor-pointer"
+            >
               <TableCell className="tabular-nums text-muted-foreground">
                 {formatDate(transaction.date)}
               </TableCell>
-              <TableCell className="font-medium">{transaction.name}</TableCell>
+              <TableCell>
+                <div className="font-medium">{transaction.name}</div>
+                {transaction.description && (
+                  <div
+                    className="max-w-xs truncate text-xs text-muted-foreground"
+                    title={transaction.description}
+                  >
+                    {transaction.description}
+                  </div>
+                )}
+              </TableCell>
               <TableCell>
                 {category && (
                   <Badge variant="outline" className="font-normal">
@@ -81,7 +95,10 @@ export function TransactionsTable({
                     variant="ghost"
                     size="icon"
                     aria-label={`Modifica ${transaction.name}`}
-                    onClick={() => onEdit(transaction)}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      onEdit(transaction);
+                    }}
                   >
                     <Pencil />
                   </Button>
@@ -90,7 +107,10 @@ export function TransactionsTable({
                     variant="ghost"
                     size="icon"
                     aria-label={`Elimina ${transaction.name}`}
-                    onClick={() => onDelete(transaction)}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      onDelete(transaction);
+                    }}
                     className="text-destructive hover:text-destructive"
                   >
                     <Trash2 />
